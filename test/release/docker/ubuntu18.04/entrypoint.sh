@@ -24,12 +24,11 @@ if [[ -d ${LOCAL_REPO_DIRECTORY} ]]; then
     echo "Setting up local-repository"
     echo "deb [trusted=yes] file:/local-repository ./" > /etc/apt/sources.list.d/local.list
     $(cd /local-repository && apt-ftparchive packages . > Packages)
-    apt-get update
+elif [[ -n ${TEST_REPO} ]]; then
+    ./install_repo.sh ${TEST_REPO}
 else
-    echo "Setting up TEST repo: ${TEST_REPO}"
-    sed -i -e 's#nvidia\.github\.io/libnvidia-container#${TEST_REPO}/libnvidia-container#g' /etc/apt/sources.list.d/nvidia-docker.list
-    sed -i -e '/experimental/ s/^#//g' /etc/apt/sources.list.d/nvidia-docker.list
-    apt-get update
+    echo "Skipping repo setup"
 fi
+apt-get update
 
 exec bash $@
