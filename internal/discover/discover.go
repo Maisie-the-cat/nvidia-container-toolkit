@@ -16,6 +16,11 @@
 
 package discover
 
+// Mount represents a discovered mount.
+type Mount struct {
+	Path string
+}
+
 // Hook represents a discovered hook.
 type Hook struct {
 	Lifecycle string
@@ -24,7 +29,8 @@ type Hook struct {
 }
 
 //go:generate moq -stub -out discover_mock.go . Discover
-// Discover defines an interface for discovering the devices, mounts, and hooks available on a system
+// Discover defines an interface for discovering the hooks and mounts available on a system
 type Discover interface {
+	Mounts() ([]Mount, error)
 	Hooks() ([]Hook, error)
 }
