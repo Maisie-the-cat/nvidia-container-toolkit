@@ -42,5 +42,6 @@ func (d hook) toSpec() *specs.Hook {
 		Path:     d.Path,
 		Args:     d.Args,
 	}
+
 	return &s
 }
