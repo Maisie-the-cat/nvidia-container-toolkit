@@ -17,7 +17,6 @@
 package info
 
 import (
-	cdi "github.com/NVIDIA/nvidia-container-toolkit/cmd/nvidia-ctk/info/generate-cdi"
 	"github.com/sirupsen/logrus"
 	"github.com/urfave/cli/v2"
 )
@@ -42,9 +41,7 @@ func (m command) build() *cli.Command {
 		Usage: "Provide information about the system",
 	}
 
-	hook.Subcommands = []*cli.Command{
-		cdi.NewCommand(m.logger),
-	}
+	hook.Subcommands = []*cli.Command{}
 
 	return &hook
 }
